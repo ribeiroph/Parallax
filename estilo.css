@@ -2,18 +2,18 @@
 body, html {
     margin: 0;
     font: 16px "Lato", sans-serif;
-    color: #777;
+    color: #444;
     height: 100%;
 }
 
 .conteudo {
-    color: #777;
-    background-color: white;
-    text-align: justify;
-    padding: 50px 80px;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 72px 24px;
+    line-height: 1.7;
 }
 
-h3 {
+.conteudo h2 {
     text-transform: uppercase;
     color: #111;
     text-align: center;
@@ -27,7 +27,6 @@ p {
 .caixa1, .caixa2, .caixa3, .caixa4 {
     position: relative;
     height: 100%;
-    opacity: 0.8;
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -59,7 +58,10 @@ p {
     text-align: center;
 }
 
-.conteudo-titulo span.titulo {
+.titulo {
+    display: inline-block;
+    margin: 0;
+    font-weight: normal;
     background-color: #111;
     padding: 18px;
     font-size: 25px;
@@ -67,4 +69,11 @@ p {
     text-transform: uppercase;
 }
 
-
+/* O iOS não suporta bem o fundo fixo, então o efeito é desligado em telas de toque.
+   Também respeita quem prefere menos movimento. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+    .caixa1, .caixa2, .caixa3, .caixa4 {
+        height: 60vh;
+        background-attachment: scroll;
+    }
+}
